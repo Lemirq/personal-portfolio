@@ -1,22 +1,7 @@
 "use client";
 
+import type { GalleryItem } from "@/content/types";
 import { MediaBentoGrid } from "./MediaBentoGrid";
-
-type GalleryItem =
-  | {
-      _type: "image";
-      _key: string;
-      asset: {
-        _id: string;
-        url: string;
-      };
-    }
-  | {
-      _type: "video";
-      _key: string;
-      url: string;
-      caption?: string;
-    };
 
 interface ProjectGalleryCarouselProps {
   gallery: GalleryItem[];

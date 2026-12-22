@@ -7,9 +7,10 @@ import { BsArrowUpRight } from 'react-icons/bs';
 interface TrackedProjectLinkProps {
   url: string;
   projectTitle: string;
+  className?: string;
 }
 
-export function TrackedProjectLink({ url, projectTitle }: TrackedProjectLinkProps) {
+export function TrackedProjectLink({ url, projectTitle, className }: TrackedProjectLinkProps) {
   const handleClick = () => {
     posthog.capture('project_link_clicked', {
       project_title: projectTitle,
@@ -18,14 +19,14 @@ export function TrackedProjectLink({ url, projectTitle }: TrackedProjectLinkProp
   };
 
   return (
-    <button
-      className="group relative px-4 py-2 rounded-xl text-lg cursor-pointer transition-all duration-300 overflow-hidden"
+    <Link
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
       onClick={handleClick}
     >
-      <div className="absolute inset-0 bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl group-hover:bg-white/10 group-hover:border-white/20 transition-all duration-300" />
-      <Link href={url} target="_blank" rel="noopener noreferrer" className="relative flex items-center gap-2 text-white/90 group-hover:text-white">
-        Visit Site <BsArrowUpRight className="inline-block" />
-      </Link>
-    </button>
+      Visit site <BsArrowUpRight aria-hidden="true" />
+    </Link>
   );
 }

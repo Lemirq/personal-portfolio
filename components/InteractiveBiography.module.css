@@ -1,0 +1,515 @@
+.siteShell {
+  --bio-background: #000;
+  --bio-foreground: #f4f3ef;
+  --bio-accent: #ff4b2b;
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--bio-foreground);
+  background: var(--bio-background);
+}
+
+.siteHeader {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  padding: max(14px, env(safe-area-inset-top)) 16px 14px;
+  pointer-events: none;
+  animation: fadeIn 600ms 700ms both;
+}
+
+.siteNav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(17px, 1.3vw, 20px);
+  font-style: italic;
+  line-height: 1;
+  pointer-events: auto;
+}
+
+.siteNav a {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 0 4px;
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color 140ms ease;
+}
+
+.siteNav a[data-active="true"] {
+  text-decoration: underline;
+  text-decoration-color: var(--bio-accent);
+}
+
+.siteNav a:hover,
+.siteNav a:focus-visible {
+  color: var(--bio-accent);
+}
+
+.brandLogo {
+  position: absolute;
+  top: max(8px, env(safe-area-inset-top));
+  right: 10px;
+  z-index: 2;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  pointer-events: auto;
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.brandLogo img {
+  display: block;
+  width: 29px;
+  height: 25px;
+}
+
+.brandLogo:hover,
+.brandLogo:focus-visible {
+  opacity: 0.7;
+  transform: translateY(-1px);
+}
+
+.headerFade {
+  position: absolute;
+  inset: 0;
+  height: 104px;
+  pointer-events: none;
+  background: linear-gradient(180deg, #000 24%, transparent);
+}
+
+.profilePortrait {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 430px;
+  height: min(68vh, 680px);
+  justify-self: end;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  background: #171715;
+  box-shadow: 0 34px 110px rgba(0, 0, 0, 0.62);
+  transform: rotate(-1.2deg);
+  pointer-events: none;
+  animation: portraitIn 700ms 180ms both;
+}
+
+.profilePortrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.03) brightness(0.92);
+}
+
+.storySurface {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.8fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  padding: max(104px, 13vh) clamp(22px, 4vw, 64px) max(84px, 11vh);
+  color: #fff;
+  background: #000;
+}
+
+.story {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 980px;
+  margin: 0;
+  color: rgba(232, 230, 224, 0.82);
+  font-family: var(--font-cabinet), var(--font-sans), sans-serif;
+  font-size: clamp(27px, 2.25vw, 38px);
+  font-variation-settings: "wght" 360;
+  font-weight: 360;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.96);
+}
+
+.storyBlock {
+  margin: 0 0 0.72em;
+  animation: fadeIn 600ms both;
+  animation-delay: calc(160ms * var(--bio-delay));
+}
+
+/* Each block's fade-in makes it a stacking context, so lift the active one or
+   later blocks paint over its popups. */
+.storyBlock:hover,
+.storyBlock:focus-within {
+  position: relative;
+  z-index: 1;
+}
+
+.storyBlock:hover {
+  z-index: 2;
+}
+
+.storyBlock:last-of-type {
+  margin-bottom: 0;
+}
+
+.reveal {
+  position: relative;
+  display: inline;
+}
+
+/* Opens upward so it never covers the text or pill that comes next. */
+.popup {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  z-index: 50;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 4px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: fadeIn 240ms ease both;
+}
+
+.uoftPopup {
+  display: grid;
+  width: clamp(220px, 23vw, 320px);
+  min-height: 118px;
+  padding: 20px 24px;
+  place-items: center;
+  background: #002a5c;
+}
+
+.tobiPopup {
+  width: 220px;
+  overflow: hidden;
+  background: #0b0b0b;
+}
+
+.tobiPopup img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.watchwavePopup {
+  width: clamp(280px, 32vw, 440px);
+  overflow: hidden;
+  background: #0b0b0b;
+}
+
+.watchwavePopup img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1886 / 1001;
+}
+
+.aiPopup {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  width: min(340px, 78vw);
+  padding: 20px 22px;
+  color: #e8e6e0;
+  background: #0b0b0b;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+/* Terms resolve out of a blur, like the hidden text, then the accent colour
+   keeps passing through them one at a time. */
+.aiPopup > span {
+  white-space: nowrap;
+  animation:
+    termFocus 420ms calc(40ms * var(--term-index)) cubic-bezier(0.16, 1, 0.3, 1) both,
+    termPulse 5s calc(700ms + 500ms * var(--term-index)) linear infinite;
+}
+
+@keyframes termFocus {
+  from { opacity: 0; filter: blur(8px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@keyframes termPulse {
+  0%, 16%, 100% { color: inherit; }
+  5%, 10% { color: var(--bio-accent); }
+}
+
+.uoftPopup img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.revealTrigger {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding: 0 0.42em 0.04em;
+  border: 1px solid currentColor;
+  border-radius: 9999px;
+  outline: none;
+  color: inherit;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.78em;
+  font-variation-settings: inherit;
+  font-weight: inherit;
+  line-height: 1;
+  text-transform: uppercase;
+  vertical-align: 0.05em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.revealTrigger[data-hint] {
+  animation: hintPulse 2.4s ease-out infinite;
+}
+
+.clickHint {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  color: var(--bio-accent);
+  font-family: var(--font-serif), serif;
+  font-size: 17px;
+  font-style: italic;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: fadeIn 600ms ease both;
+}
+
+@keyframes hintPulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 75, 43, 0.5); }
+  70%, 100% { box-shadow: 0 0 0 10px rgba(255, 75, 43, 0); }
+}
+
+.revealTrigger:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.pillLogo {
+  display: inline-grid;
+  width: 0.68em;
+  height: 0.68em;
+  margin-right: 0.25em;
+  place-items: center;
+  overflow: hidden;
+  vertical-align: -0.08em;
+  transition: opacity 150ms ease;
+}
+
+.pillLogo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.pillLogo[data-brand="context"] {
+  width: 0.5em;
+  place-items: center start;
+}
+
+.pillLogo[data-brand="context"] img {
+  width: auto;
+  max-width: none;
+}
+
+.revealTrigger[data-state="open"] .pillLogo img,
+.revealTrigger:not(:disabled):hover .pillLogo img,
+.revealTrigger:not(:disabled):focus .pillLogo img {
+  filter: brightness(0);
+}
+
+.revealTrigger[data-state="open"] {
+  border-color: #f2f2ed;
+  color: #090909;
+  background: #f2f2ed;
+}
+
+.revealTrigger:not(:disabled):hover,
+.revealTrigger:not(:disabled):focus,
+.revealTrigger[data-state="open"]:hover {
+  border-color: var(--bio-accent);
+  color: #170502;
+  background: var(--bio-accent);
+}
+
+.revealTrigger:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.revealTrigger:focus-visible {
+  box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--bio-accent);
+}
+
+.revealContent {
+  display: inline;
+}
+
+.revealContent[data-state="closed"] {
+  overflow: hidden;
+  color: transparent;
+  opacity: 0.62;
+  text-shadow: 0 0 0.24em rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+  user-select: none;
+}
+
+.revealContent[data-state="closed"] .pillLogo {
+  opacity: 0;
+}
+
+.revealContent[data-state="open"] {
+  color: inherit;
+  text-shadow: inherit;
+  animation: revealText 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.story a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.055em;
+  text-underline-offset: 0.14em;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.story a:hover,
+.story a:focus-visible {
+  color: var(--bio-accent);
+  text-decoration-color: var(--bio-accent);
+}
+
+.storyLinks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.2em 0.55em;
+  align-items: baseline;
+  margin-left: 0.18em;
+  font-size: 0.62em;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  vertical-align: 0.08em;
+}
+
+.storyLinks a {
+  position: relative;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.texture {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image:
+    repeating-radial-gradient(circle at 31% 47%, rgba(255, 255, 255, 0.18) 0 0.45px, transparent 0.75px 2.5px),
+    repeating-linear-gradient(91deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px);
+  background-size: 4px 4px, 7px 100%;
+}
+
+@keyframes revealText {
+  from { opacity: 0.28; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes portraitIn {
+  from { opacity: 0; transform: translateX(-25px) rotate(-2.4deg); }
+  to { opacity: 1; transform: translateX(0) rotate(-1.2deg); }
+}
+
+@media (max-width: 767px) {
+  .siteNav {
+    gap: clamp(2px, 1.6vw, 8px);
+    font-size: clamp(15px, 4.2vw, 17px);
+  }
+
+  .siteNav a {
+    padding-inline: clamp(3px, 1vw, 5px);
+  }
+
+  .storySurface {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 30px;
+    padding: max(88px, 12vh) 15px 86px;
+  }
+
+  .story {
+    font-size: clamp(25px, 7.2vw, 31px);
+    line-height: 1.2;
+  }
+
+  .storyBlock {
+    margin-bottom: 0.9em;
+  }
+
+  .profilePortrait {
+    width: 100%;
+    max-width: none;
+    /* Short enough that the first lines of text share the opening screen. */
+    height: min(40svh, 115vw);
+    justify-self: auto;
+    transform: none;
+    animation: fadeIn 500ms 100ms both;
+  }
+
+  .profilePortrait img {
+    object-position: center 34%;
+  }
+
+  .popup.popup {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siteShell,
+  .siteShell *,
+  .siteShell *::before,
+  .siteShell *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}

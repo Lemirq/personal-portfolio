@@ -3,9 +3,7 @@ import { DM_Sans, Instrument_Serif } from "next/font/google";
 import localFont from "next/font/local";
 import { ViewTransitions } from "next-view-transitions";
 import "./globals.css";
-import { Toaster } from "react-hot-toast";
-import { Providers } from "./providers";
-import PageWrapper from "@/components/PageWrapper";
+import { PostHogProvider } from "@/components/PostHogProvider";
 
 const dm_sans = DM_Sans({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
@@ -25,21 +23,21 @@ const cabinet_grotesk = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Vihaan Sharma | Fullstack Developer",
+  title: "Vihaan Sharma — Co-Founder & CTO at FIDARIS.AI",
   description:
-    "A creative and motivated person with a passion for design and web development.",
+    "An interactive introduction to Vihaan Sharma, co-founder and CTO at FIDARIS.AI, transforming health benefits brokerages through ambitious software.",
   keywords:
     "vihaan sharma Vihaan Sharma London Ontario Student student ontario london high school High School london web developer Web Developer web development Web Development web design Web Design web designer Web Designer web design london Web Design London web design ontario Web Design Ontario web design canada Web Design Canada web development london Web Development London web development ontario Web Development Ontario web development canada Web Development Canada artificial intelligence machine learning web development london central secondary school web development london web development ontario web  development canada web development canada Vihaan Sharma, London Ontario, UofT, student, web developer, coding journey, personal projects, anime, AI, badminton, gym, FreeCodeCamp, creative developer, portfolio, story, inspect element, HTML, CSS, JavaScript, Toronto, university, tech, builder, explorer",
   openGraph: {
     type: "website",
     url: "https://vhaan.me/",
-    title: "Vihaan Sharma | Fullstack Developer",
+    title: "Vihaan Sharma — Co-Founder & CTO at FIDARIS.AI",
     description:
-      "A creative and motivated person with a passion for design and web development.",
+      "An interactive introduction to Vihaan Sharma, co-founder and CTO at FIDARIS.AI, transforming health benefits brokerages through ambitious software.",
     images: [
       {
         url: "https://vhaan.me/images/meta.png",
-        alt: "Vihaan Sharma | Fullstack Developer",
+        alt: "Vihaan Sharma — Co-Founder & CTO at FIDARIS.AI",
       },
     ],
   },
@@ -62,18 +60,10 @@ export default function RootLayout({
         lang="en"
         className={`${dm_sans.variable} ${instrument_serif.variable} ${cabinet_grotesk.variable} ${dm_sans.className}`}
       >
-        <head>
-          <link
-            rel="stylesheet"
-            type="text/css"
-            href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-          />
-        </head>
-        <body className="bg-black h-screen">
-          <Providers>
-            <PageWrapper>{children}</PageWrapper>
-          </Providers>
-          <Toaster />
+        <body className="bg-black min-h-screen">
+          <PostHogProvider>
+            <div>{children}</div>
+          </PostHogProvider>
         </body>
       </html>
     </ViewTransitions>
