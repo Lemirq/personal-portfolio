@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   LuCloud,
   LuCloudDrizzle,
@@ -11,9 +12,14 @@ import {
   LuCloudSnow,
   LuCloudSun,
   LuMoon,
+  LuSailboat,
   LuSun,
+  LuX,
 } from "react-icons/lu";
 import styles from "./SanFranciscoShelf.module.css";
+
+// Only downloaded when someone opens the game.
+const SailingGame = dynamic(() => import("./sailing/SailingGame"), { ssr: false });
 
 const WEATHER_URL =
   "https://api.open-meteo.com/v1/forecast?latitude=37.7749&longitude=-122.4194&current=temperature_2m,weather_code,is_day";
@@ -56,6 +62,13 @@ function WeatherReading({ weather }: { weather: Weather }) {
 export default function SanFranciscoShelf() {
   const [time, setTime] = useState<string | null>(null);
   const [weather, setWeather] = useState<Weather | null>(null);
+  const [isSailing, setIsSailing] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  const stopSailing = useCallback(() => {
+    setIsSailing(false);
+    toggleRef.current?.focus({ preventScroll: true });
+  }, []);
 
   useEffect(() => {
     const tick = () => setTime(timeFormat.format(new Date()));
@@ -91,11 +104,32 @@ export default function SanFranciscoShelf() {
   // The time is only known in the browser, so nothing renders on the server.
   if (!time) return null;
 
+  // Without weather data, guess day or night from the clock.
+  const hour = Number(time.slice(0, 2));
+  const isDay = weather?.isDay ?? (hour >= 7 && hour < 18);
+
   return (
-    <aside className={styles.shelf} aria-label="San Francisco right now">
-      <span>San Francisco</span>
-      {weather && <WeatherReading weather={weather} />}
-      <time>{time}</time>
+    <aside className={styles.dock} aria-label="San Francisco right now">
+      <div className={styles.shelf}>
+        <span>San Francisco</span>
+        {weather && <WeatherReading weather={weather} />}
+        <time>{time}</time>
+        <button
+          ref={toggleRef}
+          type="button"
+          className={styles.sail}
+          aria-expanded={isSailing}
+          aria-label={isSailing ? "Close the sailing game" : "Play a sailing game"}
+          onClick={() => setIsSailing((sailing) => !sailing)}
+        >
+          {isSailing ? <LuX aria-hidden="true" /> : <LuSailboat aria-hidden="true" />}
+        </button>
+      </div>
+      {isSailing && (
+        <div className={styles.bay}>
+          <SailingGame weatherCode={weather?.code ?? 0} isDay={isDay} onClose={stopSailing} />
+        </div>
+      )}
     </aside>
   );
 }

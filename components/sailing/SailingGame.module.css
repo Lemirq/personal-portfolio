@@ -1,0 +1,59 @@
+.game {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  color: rgba(232, 230, 224, 0.9);
+  font-family: var(--font-serif), serif;
+  font-style: italic;
+  cursor: pointer;
+  outline: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game:focus-visible {
+  box-shadow: inset 0 1px rgba(232, 230, 224, 0.4);
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 220px;
+}
+
+.score {
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  font-size: 22px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.score small,
+.message small {
+  color: rgba(232, 230, 224, 0.56);
+  font-size: 15px;
+}
+
+.message {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  font-size: 24px;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 0 10px #000, 0 0 4px #000;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
