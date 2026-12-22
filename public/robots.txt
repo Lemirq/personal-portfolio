@@ -1,6 +1,2 @@
 User-agent: *
-Disallow: /invoices
-Disallow: /invoice
-Disallow: /api/invoices
-
-
+Disallow:

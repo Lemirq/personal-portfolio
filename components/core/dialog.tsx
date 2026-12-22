@@ -17,7 +17,7 @@ import {
   Variant,
 } from "motion/react";
 import { createPortal } from "react-dom";
-import { cn } from "@/utils/cn";
+import { cn } from "@/lib/utils";
 import useClickOutside from "@/hooks/useClickOutside";
 import { IoClose } from "react-icons/io5";
 

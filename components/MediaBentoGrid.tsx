@@ -1,5 +1,6 @@
 "use client";
 
+import type { GalleryItem } from "@/content/types";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { motion } from "motion/react";
@@ -36,22 +37,6 @@ function DialogVideo({
     />
   );
 }
-
-type GalleryItem =
-  | {
-      _type: "image";
-      _key: string;
-      asset: {
-        _id: string;
-        url: string;
-      };
-    }
-  | {
-      _type: "video";
-      _key: string;
-      url: string;
-      caption?: string;
-    };
 
 interface MediaBentoGridProps {
   gallery: GalleryItem[];
@@ -115,8 +100,8 @@ export function MediaBentoGrid({ gallery, projectTitle }: MediaBentoGridProps) {
 
   // Reorder gallery: put video first if exists, otherwise keep first image first
   const sortedGallery = [...gallery].sort((a, b) => {
-    if (a._type === "video" && b._type !== "video") return -1;
-    if (a._type !== "video" && b._type === "video") return 1;
+    if (a.type === "video" && b.type !== "video") return -1;
+    if (a.type !== "video" && b.type === "video") return 1;
     return 0;
   });
 
@@ -132,12 +117,12 @@ export function MediaBentoGrid({ gallery, projectTitle }: MediaBentoGridProps) {
       )}
     >
       {sortedGallery.map((item, index) => {
-        const isVideo = item._type === "video";
+        const isVideo = item.type === "video";
         const gridClass = getGridClass(index, gallery.length);
 
         return (
           <Dialog
-            key={item._key}
+            key={item.url}
             transition={{
               duration: 0.35,
               ease: "easeOut",
@@ -147,7 +132,7 @@ export function MediaBentoGrid({ gallery, projectTitle }: MediaBentoGridProps) {
               // For videos: non-clickable container with zoom button
               <div
                 className={cn(
-                  "group relative overflow-hidden rounded-xl border border-white/10 bg-black/50 hover:border-indigo-500/50 transition-colors duration-300",
+                  "group relative overflow-hidden rounded-[3px] border border-white/15 bg-black/50 hover:border-[#ff4b2b]/60 transition-colors duration-300",
                   gridClass,
                 )}
               >
@@ -177,7 +162,7 @@ export function MediaBentoGrid({ gallery, projectTitle }: MediaBentoGridProps) {
                     src={getEmbedUrl(item.url, true)}
                     title={item.caption || "Video"}
                     className="w-full h-full"
-                    uniqueId={item._key}
+                    uniqueId={item.url}
                   />
                 </div>
               </div>
@@ -185,12 +170,12 @@ export function MediaBentoGrid({ gallery, projectTitle }: MediaBentoGridProps) {
               // For images: full clickable area
               <DialogTrigger
                 className={cn(
-                  "group relative overflow-hidden rounded-xl border border-white/10 bg-black/50 hover:border-indigo-500/50 transition-colors duration-300 cursor-pointer",
+                  "group relative overflow-hidden rounded-[3px] border border-white/15 bg-black/50 hover:border-[#ff4b2b]/60 transition-colors duration-300 cursor-pointer",
                   gridClass,
                 )}
               >
                 {/* Hover overlay for images */}
-                <div className="absolute inset-0 z-10 bg-indigo-600/0 group-hover:bg-indigo-600/10 backdrop-blur-0 group-hover:backdrop-blur-[2px] transition-all duration-300 ease-out flex items-center justify-center">
+                <div className="absolute inset-0 z-10 bg-[#ff4b2b]/0 group-hover:bg-[#ff4b2b]/10 backdrop-blur-0 group-hover:backdrop-blur-[2px] transition-all duration-300 ease-out flex items-center justify-center">
                   <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out text-white font-semibold text-lg">
                     Zoom
                   </div>
@@ -199,7 +184,7 @@ export function MediaBentoGrid({ gallery, projectTitle }: MediaBentoGridProps) {
                 {/* Image content */}
                 <div className="w-full aspect-video relative">
                   <DialogImage
-                    src={item.asset.url}
+                    src={item.url}
                     alt={`${projectTitle} - Gallery image`}
                     className="w-full h-full object-cover"
                   />
@@ -211,18 +196,18 @@ export function MediaBentoGrid({ gallery, projectTitle }: MediaBentoGridProps) {
             <DialogContainer>
               <DialogContent className="relative max-w-7xl mx-auto w-fit">
                 {isVideo ? (
-                  <div className="relative w-[90vw] max-w-6xl aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black">
+                  <div className="relative w-[90vw] max-w-6xl aspect-video rounded-[3px] overflow-hidden border border-white/15 bg-black">
                     <DialogVideo
                       src={getEmbedUrl(item.url, true)}
                       title={item.caption || "Video"}
                       className="w-full h-full"
-                      uniqueId={item._key}
+                      uniqueId={item.url}
                     />
                   </div>
                 ) : (
-                  <div className="relative w-[90vw] max-w-6xl max-h-[85vh] rounded-2xl overflow-hidden flex items-center justify-center">
+                  <div className="relative w-[90vw] max-w-6xl max-h-[85vh] rounded-[3px] overflow-hidden flex items-center justify-center">
                     <img
-                      src={item.asset.url}
+                      src={item.url}
                       alt={`${projectTitle} - Full size`}
                       className="max-w-full max-h-[85vh] object-contain"
                     />
@@ -238,7 +223,7 @@ export function MediaBentoGrid({ gallery, projectTitle }: MediaBentoGridProps) {
               </DialogContent>
 
               <DialogClose
-                className="fixed right-6 top-6 h-fit w-fit rounded-full bg-white p-1 z-50"
+                className="fixed right-6 top-6 h-fit w-fit rounded-full bg-[#ff4b2b] p-1 z-50"
                 variants={{
                   initial: { opacity: 0, scale: 0.9 },
                   animate: {
@@ -253,7 +238,7 @@ export function MediaBentoGrid({ gallery, projectTitle }: MediaBentoGridProps) {
                   },
                 }}
               >
-                <IoClose className="h-5 w-5 text-zinc-500" />
+                <IoClose className="h-5 w-5 text-black" />
               </DialogClose>
             </DialogContainer>
           </Dialog>

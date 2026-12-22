@@ -1,6 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Ensure ESM-only packages are bundled rather than externalized in RSC
+  async redirects() {
+    return [
+      {
+        source: "/rickroll",
+        destination: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {
@@ -21,10 +30,6 @@ const nextConfig = {
   skipTrailingSlashRedirect: true,
   images: {
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "cdn.sanity.io",
-      },
       {
         protocol: "https",
         hostname: "img.youtube.com",
