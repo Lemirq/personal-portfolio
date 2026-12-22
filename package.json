@@ -2,6 +2,9 @@
   "name": "personal-nextjs",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "bun run --bun next dev",
     "build": "bun run --bun next build",
