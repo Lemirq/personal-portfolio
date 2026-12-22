@@ -13,7 +13,7 @@
     "clsx": "^2.1.1",
     "husky": "^9.1.7",
     "motion": "^12.23.26",
-    "next": "16.0.10",
+    "next": "16.5.3",
     "next-view-transitions": "^0.3.5",
     "posthog-js": "^1.335.2",
     "react": "19.2.3",
@@ -27,7 +27,7 @@
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "eslint": "^8",
-    "eslint-config-next": "16.0.10",
+    "eslint-config-next": "16.5.3",
     "postcss": "^8",
     "tailwindcss": "^4.1.18",
     "typescript": "^5"
