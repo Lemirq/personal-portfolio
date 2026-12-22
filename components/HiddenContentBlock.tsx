@@ -1,10 +1,5 @@
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
-import { skills } from "@/content/skills";
-
-const technologies = [
-  ...new Set(projects.flatMap((project) => project.tech ?? [])),
-];
 
 /**
  * Renders the site's key text in a hidden div, so content behind interactions
@@ -40,24 +35,6 @@ export default function HiddenContentBlock() {
             )}
           </article>
         ))}
-      </section>
-
-      <section>
-        <h2>Technologies</h2>
-        <ul>
-          {technologies.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section>
-        <h2>Skills</h2>
-        <ul>
-          {skills.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
       </section>
     </div>
   );

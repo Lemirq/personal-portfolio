@@ -4,6 +4,8 @@ import localFont from "next/font/local";
 import { ViewTransitions } from "next-view-transitions";
 import "./globals.css";
 import { PostHogProvider } from "@/components/PostHogProvider";
+import { profile } from "@/content/profile";
+import { SITE_URL } from "@/lib/seo";
 
 const dm_sans = DM_Sans({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
@@ -23,24 +25,9 @@ const cabinet_grotesk = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Vihaan Sharma — Co-Founder & CTO at FIDARIS.AI",
-  description:
-    "An interactive introduction to Vihaan Sharma, co-founder and CTO at FIDARIS.AI, transforming health benefits brokerages through ambitious software.",
-  keywords:
-    "vihaan sharma Vihaan Sharma London Ontario Student student ontario london high school High School london web developer Web Developer web development Web Development web design Web Design web designer Web Designer web design london Web Design London web design ontario Web Design Ontario web design canada Web Design Canada web development london Web Development London web development ontario Web Development Ontario web development canada Web Development Canada artificial intelligence machine learning web development london central secondary school web development london web development ontario web  development canada web development canada Vihaan Sharma, London Ontario, UofT, student, web developer, coding journey, personal projects, anime, AI, badminton, gym, FreeCodeCamp, creative developer, portfolio, story, inspect element, HTML, CSS, JavaScript, Toronto, university, tech, builder, explorer",
-  openGraph: {
-    type: "website",
-    url: "https://vhaan.me/",
-    title: "Vihaan Sharma — Co-Founder & CTO at FIDARIS.AI",
-    description:
-      "An interactive introduction to Vihaan Sharma, co-founder and CTO at FIDARIS.AI, transforming health benefits brokerages through ambitious software.",
-    images: [
-      {
-        url: "https://vhaan.me/images/meta.png",
-        alt: "Vihaan Sharma — Co-Founder & CTO at FIDARIS.AI",
-      },
-    ],
-  },
+  metadataBase: new URL(SITE_URL),
+  title: profile.name,
+  description: profile.tagline,
 };
 
 export const viewport: Viewport = {

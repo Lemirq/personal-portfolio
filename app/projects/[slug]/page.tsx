@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { allProjects, getProject } from "@/content/projects";
 import { ProjectGalleryCarousel } from "@/components/ProjectGalleryCarousel";
 import { TrackedProjectLink } from "@/components/TrackedProjectLink";
+import { pageMetadata } from "@/lib/seo";
 import styles from "./ProjectDetail.module.css";
 
 interface Props {
@@ -20,6 +22,19 @@ function RichText({ value }: { value: ReactNode }) {
 
 export function generateStaticParams() {
   return allProjects.flatMap(({ slug }) => (slug ? [{ slug }] : []));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) return {};
+
+  return pageMetadata({
+    title: `${project.title} — Vihaan Sharma`,
+    description:
+      project.description ?? `${project.title}, a project by Vihaan Sharma.`,
+    path: `/projects/${slug}`,
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {

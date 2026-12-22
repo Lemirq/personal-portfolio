@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/content/projects";
+import { pageMetadata } from "@/lib/seo";
 import styles from "./Projects.module.css";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Projects — Vihaan Sharma",
   description:
-    "Products, experiments, and client work by Vihaan Sharma across AI engineering and software.",
-};
+    "What Vihaan Sharma built on the way to co-founding FIDARIS.AI: WatchWave, StudentOS, envpass, Hack49 and more.",
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (
